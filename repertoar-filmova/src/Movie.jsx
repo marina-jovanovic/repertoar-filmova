@@ -8,7 +8,7 @@ const Movie = (props) => {
                 <div className="buttons">
                 <button onClick = {() => props.onVote(props.title, "Like")}>Like</button>
                 <button onClick = {() => props.onVote(props.title, "Dislike")}>Dislike</button>
-                </div>
+                </div>  
             </div>
         <div className="movie-info">
             <p>
