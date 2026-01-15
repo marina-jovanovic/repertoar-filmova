@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import Movie from "./Movie";
+import { set } from "react-hook-form";
+import MovieForm from "./MovieForm";
 
-const movies = [
+const moviesListInitial = [
   {
     title: "Captain America - The First Avenger",
     hall: 2,
@@ -32,19 +34,34 @@ const movies = [
 ];
 
 const Movies = () => {
+  const [movieList, setMovieList] = useState(moviesListInitial);
+  const [editingMovie, setEditingMovie] = useState(null);
   const today = new Date().toLocaleDateString("sr-RS");
+
+  const handleAddMovie = (newMovie) => {
+    setMovieList([newMovie, ...movieList]);
+  };
+
+  const handleUpdateMovie = (updatedMovie) => {
+    setMovieList(movieList.map(m => m.id ===updatedMovie.id ? updatedMovie : m));
+    setEditingMovie(null);
+  };
 
   return (
     <div className="home-page">
       <h1>Repertoar za danas ({today})</h1>
-      {movies.map((movie, index) => (
-        <Movie
-          key={index}
-          title={movie.title}
-          hall={movie.hall}
-          price={movie.price}
-          poster={movie.poster}
-        />
+
+      <MovieForm
+        onMovieAdded={handleAddMovie}
+        editingMovie={editingMovie}
+        onMovieUpdated={handleUpdateMovie}
+      />
+
+      {movieList.map((movie, index) => (
+        <div key={movie.id || index}>
+        <Movie {...movie} />
+        <button className="edit-btn" onClick={() => setEditingMovie(movie)}>Izmijeni</button>
+        </div>
       ))}
     </div>
   )
