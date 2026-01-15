@@ -34,10 +34,6 @@ const movies = [
 const Movies = () => {
   const today = new Date().toLocaleDateString("sr-RS");
 
-  const handleVote = (title, action) => {
-    alert(`Dodijelili ste "${action}" za film "${title}"`);
-  };
-
   return (
     <div className="home-page">
       <h1>Repertoar za danas ({today})</h1>
@@ -48,7 +44,6 @@ const Movies = () => {
           hall={movie.hall}
           price={movie.price}
           poster={movie.poster}
-          onVote={handleVote}
         />
       ))}
     </div>
